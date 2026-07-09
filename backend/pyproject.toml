@@ -7,6 +7,7 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "pydantic-settings",
+    "python-multipart",
 ]
 
 [dependency-groups]
@@ -14,6 +15,8 @@ dev = [
     "ruff",
     "pytest",
     "httpx",
+    "pytest-asyncio>=1.4.0",
+    "anyio>=4.14.1",
 ]
 
 [tool.ruff]
@@ -25,3 +28,4 @@ select = ["I", "F", "E", "W", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "auto"
