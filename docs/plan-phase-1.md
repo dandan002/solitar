@@ -1,4 +1,4 @@
-# Phase 1: App Skeleton — Implementation Plan
+# Phase 1: App Skeleton — Implementation Plan (DONE)
 
 **Goal:** A runnable monorepo where `npm run dev` starts both a FastAPI backend (health endpoint) and a React/Vite TS frontend that successfully calls it through the Vite dev proxy. Full lint/format/test harness wired and passing.
 
@@ -150,3 +150,7 @@ solitar/
 3. `npm test -- --run` passes (App test).
 4. `ruff check .` and `npm run lint` are clean.
 5. `README.md` files present with setup instructions.
+
+## Status: COMPLETE
+
+All definition-of-done criteria met. Committed as part of Phase 1 + review fixes.

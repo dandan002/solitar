@@ -36,11 +36,11 @@ The Vite dev server proxies `/api` requests to the backend, so the browser only 
 ## Verification
 
 ```bash
-# Backend
+# Backend (9 tests)
 cd backend && uv run ruff check . && uv run pytest
 
-# Frontend
-cd frontend && npm run lint && npm test
+# Frontend (3 tests)
+cd frontend && npm run lint && npm run format:check && npm test
 ```
 
 ## Project structure
@@ -52,11 +52,13 @@ solitar/
 │   └── app/
 │       ├── main.py       # app factory
 │       ├── config.py     # env-based settings
-│       └── api/          # route modules
+│       ├── api/          # route modules (health, conversation)
+│       └── services/     # session store, turn manager
 └── frontend/             # React + Vite + TypeScript
     └── src/
-        ├── App.tsx       # main UI
-        └── api/          # typed API client modules
+        ├── App.tsx       # main UI (push-to-talk, conversation)
+        ├── api/          # typed API client modules
+        └── hooks/        # useRecorder, useConversation
 ```
 
-See `SPEC.md` for the full project specification and `docs/plan-phase-1.md` for the current phase plan.
+See `SPEC.md` for the full project specification and `docs/plan-phase-*.md` for phase plans.

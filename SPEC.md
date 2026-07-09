@@ -283,21 +283,21 @@ Exact `STT_COMMAND` and `TTS_COMMAND` values may need adjustment based on the na
 
 ## Suggested Implementation Phases
 
-### Phase 1: App Skeleton
+### Phase 1: App Skeleton — DONE
 
-- Create FastAPI backend.
-- Create React/Vite frontend.
-- Add local dev scripts.
-- Add health endpoint.
-- Verify frontend can call backend.
+- [x] Create FastAPI backend.
+- [x] Create React/Vite frontend.
+- [x] Add local dev scripts.
+- [x] Add health endpoint.
+- [x] Verify frontend can call backend.
 
-### Phase 2: Browser Recording And Turn Jobs
+### Phase 2: Browser Recording And Turn Jobs — DONE
 
-- Implement push-to-talk recording.
-- Upload complete audio blob.
-- Return `turnId`.
-- Add turn state and SSE stream.
-- Emit placeholder transcript/tokens/final event.
+- [x] Implement push-to-talk recording.
+- [x] Upload complete audio blob.
+- [x] Return `turnId`.
+- [x] Add turn state and SSE stream.
+- [x] Emit placeholder transcript/tokens/final event.
 
 ### Phase 3: Ollama Streaming
 
