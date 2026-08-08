@@ -91,6 +91,16 @@ function App() {
       <div className="conversation" data-testid="conversation">
         {messages.map((msg, i) => (
           <div key={i} className={`message ${msg.role}`}>
+            {msg.role === 'assistant' && msg.thinking && (
+              <details
+                className="thinking"
+                open={msg.streaming}
+                data-testid={`thinking-${i}`}
+              >
+                <summary>Thinking</summary>
+                <span className="thinking-text">{msg.thinking}</span>
+              </details>
+            )}
             <span className="role">
               {msg.role === 'user' ? 'You' : 'Assistant'}
             </span>

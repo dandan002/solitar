@@ -36,10 +36,10 @@ The Vite dev server proxies `/api` requests to the backend, so the browser only 
 ## Verification
 
 ```bash
-# Backend (9 tests)
+# Backend (13 tests)
 cd backend && uv run ruff check . && uv run pytest
 
-# Frontend (3 tests)
+# Frontend (5 tests)
 cd frontend && npm run lint && npm run format:check && npm test
 ```
 

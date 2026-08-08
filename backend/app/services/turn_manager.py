@@ -6,7 +6,16 @@ import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import httpx
+
 from app.config import get_settings
+from app.services.ollama import ollama
+from app.services.session_store import session_store
+
+SYSTEM_PROMPT = (
+    "You are Solitar, a helpful voice assistant. "
+    "Keep responses brief and conversational since they will be spoken aloud."
+)
 
 
 @dataclass
@@ -86,27 +95,59 @@ class TurnManager:
         task.add_done_callback(self._running_tasks.discard)
 
     async def run_turn(self, turn: TurnState) -> None:
-        """Background task that emits placeholder events for Phase 2."""
+        """Background task that runs STT (placeholder), streams LLM tokens, then final."""
+        session = session_store.get_or_create(turn.session_id)
+        transcript_text = "What did I ask?"
+        user_message: dict | None = None
+
         try:
             turn.add_event("status", {"state": "transcribing"})
             await asyncio.sleep(0.5)
 
-            turn.add_event("transcript", {"text": "What did I ask?"})
+            turn.add_event("transcript", {"text": transcript_text})
+
+            user_message = {"role": "user", "content": transcript_text}
+            session.transcript.append(user_message)
+
+            messages = [{"role": "system", "content": SYSTEM_PROMPT}, *session.transcript]
             turn.add_event("status", {"state": "generating"})
 
-            placeholder_tokens = ["This", " is", " a", " placeholder", " response."]
-            for token in placeholder_tokens:
-                await asyncio.sleep(0.3)
-                turn.add_event("token", {"text": token})
+            full_text = ""
+            async for chunk in ollama.stream_chat(messages):
+                if chunk.thinking:
+                    turn.add_event("thinking", {"text": chunk.thinking})
+                if chunk.content:
+                    full_text += chunk.content
+                    turn.add_event("token", {"text": chunk.content})
+
+            session.transcript.append({"role": "assistant", "content": full_text})
 
             turn.add_event("status", {"state": "synthesizing"})
             await asyncio.sleep(0.5)
 
-            full_text = "".join(placeholder_tokens)
             turn.add_event("final", {"text": full_text, "audioUrl": None})
             turn.done = True
             turn._signal.set()
+        except (httpx.ConnectError, httpx.ConnectTimeout):
+            self._rollback_user_message(session, user_message)
+            turn.add_event(
+                "error",
+                {"message": "Assistant is unavailable. Is Ollama running?", "recoverable": True},
+            )
+            turn.error = True
+            turn.done = True
+            turn._signal.set()
+        except httpx.HTTPStatusError:
+            self._rollback_user_message(session, user_message)
+            turn.add_event(
+                "error",
+                {"message": "Assistant returned an error.", "recoverable": True},
+            )
+            turn.error = True
+            turn.done = True
+            turn._signal.set()
         except Exception:
+            self._rollback_user_message(session, user_message)
             turn.add_event(
                 "error",
                 {"message": "Something went wrong.", "recoverable": True},
@@ -114,6 +155,16 @@ class TurnManager:
             turn.error = True
             turn.done = True
             turn._signal.set()
+
+    @staticmethod
+    def _rollback_user_message(session, user_message: dict | None) -> None:
+        """Remove the appended user message so history has no dangling turn."""
+        if user_message is None:
+            return
+        try:
+            session.transcript.remove(user_message)
+        except ValueError:
+            pass
 
 
 turn_manager = TurnManager()

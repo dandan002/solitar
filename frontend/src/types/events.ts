@@ -10,6 +10,10 @@ export interface TokenEvent {
   text: string
 }
 
+export interface ThinkingEvent {
+  text: string
+}
+
 export interface FinalEvent {
   text: string
   audioUrl: string | null

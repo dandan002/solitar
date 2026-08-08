@@ -79,4 +79,23 @@
     display: block;
     line-height: 1.4;
   }
+
+  .thinking {
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted, #888);
+
+    & > summary {
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .thinking-text {
+      display: block;
+      margin-top: 0.25rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--border, #ddd);
+      white-space: pre-wrap;
+    }
+  }
 }

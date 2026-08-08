@@ -31,7 +31,14 @@ export function streamTurnEvents(
     `/api/conversation/turn/${turnId}/events?sessionId=${encodeURIComponent(sessionId)}`,
   )
 
-  const eventTypes = ['status', 'transcript', 'token', 'final', 'error']
+  const eventTypes = [
+    'status',
+    'transcript',
+    'token',
+    'thinking',
+    'final',
+    'error',
+  ]
 
   for (const type of eventTypes) {
     eventSource.addEventListener(type, (e: MessageEvent) => {

@@ -299,12 +299,12 @@ Exact `STT_COMMAND` and `TTS_COMMAND` values may need adjustment based on the na
 - [x] Add turn state and SSE stream.
 - [x] Emit placeholder transcript/tokens/final event.
 
-### Phase 3: Ollama Streaming
+### Phase 3: Ollama Streaming — DONE
 
-- Integrate Ollama chat streaming.
-- Maintain in-memory session history.
-- Stream tokens through SSE.
-- Add transcript display using placeholder STT if needed.
+- [x] Integrate Ollama chat streaming.
+- [x] Maintain in-memory session history.
+- [x] Stream tokens through SSE.
+- [x] Add transcript display using placeholder STT if needed.
 
 ### Phase 4: STT Integration
 

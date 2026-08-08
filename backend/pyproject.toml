@@ -8,13 +8,13 @@ dependencies = [
     "uvicorn[standard]",
     "pydantic-settings",
     "python-multipart",
+    "httpx",
 ]
 
 [dependency-groups]
 dev = [
     "ruff",
     "pytest",
-    "httpx",
     "pytest-asyncio>=1.4.0",
     "anyio>=4.14.1",
 ]

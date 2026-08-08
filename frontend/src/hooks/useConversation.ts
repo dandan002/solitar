@@ -15,6 +15,7 @@ export interface Message {
   role: 'user' | 'assistant'
   text: string
   streaming?: boolean
+  thinking?: string
 }
 
 export function useConversation(sessionId: string) {
@@ -39,6 +40,7 @@ export function useConversation(sessionId: string) {
         const { turnId } = await createTurn(audioBlob, sessionId)
 
         let assistantText = ''
+        let thinkingText = ''
 
         eventSourceRef.current = streamTurnEvents(
           turnId,
@@ -53,6 +55,27 @@ export function useConversation(sessionId: string) {
                   ...prev,
                   { role: 'user', text: data.text as string },
                 ])
+                break
+              case 'thinking':
+                thinkingText += data.text as string
+                setMessages((prev) => {
+                  const last = prev[prev.length - 1]
+                  if (last && last.role === 'assistant' && last.streaming) {
+                    return [
+                      ...prev.slice(0, -1),
+                      { ...last, thinking: thinkingText },
+                    ]
+                  }
+                  return [
+                    ...prev,
+                    {
+                      role: 'assistant',
+                      text: '',
+                      streaming: true,
+                      thinking: thinkingText,
+                    },
+                  ]
+                })
                 break
               case 'token':
                 assistantText += data.text as string
